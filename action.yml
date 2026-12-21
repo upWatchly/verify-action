@@ -1,0 +1,21 @@
+name: Upwatchly Verify Deployment
+description: Run Upwatchly monitors after deployment and fail the job on an unsuccessful or missing check.
+author: Upwatchly
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  api-key:
+    description: Upwatchly REST key for running checks and reading their results
+    required: true
+  monitors:
+    description: One to ten monitor UUIDs separated by commas or newlines
+    required: true
+  timeout:
+    description: Overall timeout in seconds, from 1 to 1800
+    default: '120'
+  regions:
+    description: Optional required region codes for HTTP, TCP and ping monitors, separated by commas or newlines
+runs:
+  using: node24
+  main: main.mjs

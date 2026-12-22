@@ -60,3 +60,7 @@ Upwatchly limits manual checks to ten targets per organization per minute and on
 ## Development
 
 Run `node --test` with Node.js 24. Tests use simulated API responses and a controlled clock.
+
+## License
+
+[MIT](LICENSE)

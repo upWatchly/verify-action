@@ -4,7 +4,7 @@ Run existing [Upwatchly](https://upwatchly.com) monitors after deployment. The s
 
 ## Quick start
 
-Create a REST key in the monitors' workspace. Grant `checks.run` and `resources.read` and allow `run_monitor_check`, `get_operation` and `list_monitor_checks`. Save the key as the GitHub Actions secret `UPWATCHLY_VERIFY_KEY`. This action needs no GitHub token permissions.
+Create an API key in the monitors' workspace with the connection type **Public API**. Click **Deselect all**, open **Monitors** and select **Run checks**. **View** turns on by itself. Save the key as the GitHub Actions secret `UPWATCHLY_VERIFY_KEY`. This action needs no GitHub token permissions.
 
 ```yaml
 - name: Deploy and wait for startup
@@ -28,7 +28,7 @@ Create a REST key in the monitors' workspace. Grant `checks.run` and `resources.
 
 ## Verify during maintenance
 
-Place the maintenance action first. It closes the window at the end of the job, including after a failed verification. The maintenance key needs `maintenance.write` and permission to create and cancel windows.
+Place the maintenance action first. It closes the window at the end of the job, including after a failed verification. The maintenance key needs **Schedule and edit** under **Maintenance**.
 
 ```yaml
 - uses: upWatchly/maintenance-action@v1
